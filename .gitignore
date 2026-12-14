@@ -1,0 +1,23 @@
+# ===== 运行时生成的用户内容（含真实数据/题目，切勿提交）=====
+题目.txt
+layout.json
+答题卡.html
+图片/
+输出/
+output*/
+校对图/
+校对图*/
+待复核.csv
+识别结果.xlsx
+*.jpg
+*.jpeg
+*.png
+*.pdf
+
+# ===== Python =====
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/

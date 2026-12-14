@@ -1,0 +1,411 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>课外阅读习惯调查（示例）</title><style>
+@page { size: A4 portrait; margin: 0; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: #e9ecef; font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.toolbar {
+  position: sticky; top: 0; z-index: 10; background: #1f2937; color: #fff;
+  padding: 12px 20px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap;
+  box-shadow: 0 2px 10px rgba(0,0,0,.25);
+}
+.toolbar h1 { font-size: 16px; margin: 0; font-weight: 600; }
+.toolbar .info { font-size: 12px; color: #cbd5e1; }
+.toolbar button {
+  background: #2563eb; color: #fff; border: 0; border-radius: 6px;
+  padding: 9px 18px; font-size: 14px; cursor: pointer;
+}
+.toolbar button:hover { background: #1d4ed8; }
+.tips { font-size: 12px; color: #e5e7eb; line-height: 1.7; max-width: 760px; }
+.sheet {
+  position: relative; width: 210mm; height: 297mm; background: #fff; overflow: hidden;
+  margin: 14px auto; box-shadow: 0 2px 12px rgba(0,0,0,.18);
+}
+.mk { position: absolute; background: #000; }
+
+/* ========== 页眉 ========== */
+.band { display: none; }   /* 去掉页眉底色带 */
+.bar { display: none; }    /* 去掉页眉左侧蓝竖条 */
+.title { position: absolute; left: 13.5mm; width: 133mm; font-size: 14.5pt; font-weight: 700;
+  color: #16324f; line-height: 6.0mm; white-space: nowrap; overflow: hidden; }
+.instr { position: absolute; left: 13.5mm; width: 181mm; font-size: 7pt; color: #333;
+  line-height: 3.4mm; }
+.legend { position: absolute; left: 13.5mm; width: 181mm; font-size: 7pt; color: #333;
+  line-height: 3.4mm; white-space: nowrap; overflow: hidden; }
+
+/* 填写栏 */
+.flabel { position: absolute; font-size: 6.6pt; color: #333; line-height: 3.2mm; }
+.fline { position: absolute; height: 0.25mm; background: #555; }
+
+/* 头选项（新版：圆圈+文字） */
+.holabel { position: absolute; font-size: 7pt; font-weight: 600; color: #333; line-height: 3mm; }
+.hoopt { position: absolute; font-size: 6.8pt; color: #333; line-height: 3mm; white-space: nowrap; }
+.hb { position: absolute; border: 0.24mm solid #333; border-radius: 50%; background: #fff;
+  display: flex; align-items: center; justify-content: center; }
+.hb i { font-style: normal; font-size: 5pt; color: transparent; line-height: 1; }
+
+/* 编号区 */
+.idstrip { display: none; }  /* 去掉编号区底色框 */
+.idlabel { position: absolute; left: 12mm; font-size: 6.4pt; color: #555; }
+
+/* ========== 分组头 ========== */
+.groupband { display: none; }  /* 去掉分组头底色带 */
+.gname { position: absolute; font-size: 8pt; font-weight: 700; color: #333; line-height: 4.0mm; }
+.ginstr { position: absolute; font-size: 7pt; color: #333; line-height: 2.9mm; }
+.glegend { position: absolute; font-size: 6.8pt; color: #333; line-height: 3.0mm; }
+.gcolno { position: absolute; width: 6mm; margin-left: -3mm; text-align: center;
+  font-size: 6.4pt; color: #333; font-weight: 600; line-height: 2.4mm; }
+.gcolline { display: none; }  /* 去掉分组列号下划线 */
+
+/* ========== 题目 ========== */
+.qn { position: absolute; display: flex; align-items: center; justify-content: center;
+  font-size: 7.2pt; font-weight: 600; color: #333; line-height: 1;
+  border: 0.2mm solid #999; border-radius: 1.0mm; }   /* 只保留细边框，无底 */
+.qt { position: absolute; font-size: 8pt; color: #111; line-height: 3.55mm; overflow: hidden;
+  word-break: break-all; }
+.bp { display: none; }  /* 去掉涂圈区浅蓝底 */
+.b { position: absolute; border: 0.24mm solid #333; border-radius: 50%; background: #fff;
+  display: flex; align-items: center; justify-content: center; }
+.b i { font-style: normal; font-family: Arial, sans-serif; line-height: 1; }
+.b.filled { background: #111; border-color: #111; }
+
+/* 页脚 */
+.hline { position: absolute; left: 12mm; width: 186mm; height: 0.2mm; background: #aaa; }
+.foot { position: absolute; left: 24mm; font-size: 6.4pt; color: #555; }
+
+@media print {
+  html, body { background: #fff; margin: 0; }
+  .toolbar { display: none !important; }
+  #pages > .sheet { page-break-after: always; break-after: page; margin: 0 !important;
+    box-shadow: none !important; }
+  #pages > .sheet:last-child { page-break-after: auto; break-after: auto; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style></head><body>
+<div class="toolbar"><h1>课外阅读习惯调查（示例）</h1>
+<span class="info">26 题 · 选项数 5/6/7 · 每份 1 页 · 共 1 份</span>
+<button onclick="doPrint()">打印全部答题卡</button>
+<span class="tips">打印设置：A4纸 / 缩放100% / 页边距"无" / 勾选"背景图形"。流程：改"题目.txt"→重新生成→打印→被试涂写→照片放入"图片"文件夹→双击"运行识别.bat"。</span></div>
+<div id="pages">
+<div class="sheet">
+<div class="mk" style="left:10.00mm;top:10.00mm;width:10.00mm;height:10.00mm"></div>
+<div class="mk" style="left:190.00mm;top:10.00mm;width:10.00mm;height:10.00mm"></div>
+<div class="mk" style="left:190.00mm;top:277.00mm;width:10.00mm;height:10.00mm"></div>
+<div class="mk" style="left:10.00mm;top:277.00mm;width:10.00mm;height:10.00mm"></div>
+<div class="mk" style="left:102.00mm;top:12.00mm;width:6.00mm;height:6.00mm"></div>
+<div class="mk" style="left:102.00mm;top:279.00mm;width:6.00mm;height:6.00mm"></div>
+<div class="mk" style="left:12.00mm;top:272.00mm;width:6.00mm;height:6.00mm"></div>
+<div class="mk" style="left:192.00mm;top:272.00mm;width:6.00mm;height:6.00mm"></div>
+<div class="band" style="top:21.50mm;height:49.90mm"></div>
+<div class="bar" style="top:24.50mm"></div>
+<div class="title" style="top:24.50mm">课外阅读习惯调查（示例）</div>
+<div class="instr" style="top:33.60mm">你好！这是一份用于演示答题卡生成工具的示例问卷。请按你的实际情况作答，答案没有对错之分。请用黑色或蓝色签字笔，或者2B铅笔，把所选选项的圆圈完全涂满。每处只涂一个；漏涂或多涂将无法计分。</div>
+<div class="flabel" style="left:12.00mm;top:43.60mm">班级：</div>
+<div class="fline" style="left:19.54mm;top:47.60mm;width:12.46mm"></div>
+<div class="flabel" style="left:37.00mm;top:43.60mm">学号：</div>
+<div class="fline" style="left:44.54mm;top:47.60mm;width:22.46mm"></div>
+<div class="flabel" style="left:72.00mm;top:43.60mm">姓名：</div>
+<div class="fline" style="left:79.54mm;top:47.60mm;width:18.46mm"></div>
+<div class="holabel" style="left:12.00mm;top:53.20mm">性别：</div>
+<div class="hb" style="left:20.00mm;top:52.10mm;width:3.80mm;height:3.80mm"><i>男</i></div>
+<div class="hoopt" style="left:25.20mm;top:52.80mm;width:2.47mm">男</div>
+<div class="hb" style="left:26.87mm;top:52.10mm;width:3.80mm;height:3.80mm"><i>女</i></div>
+<div class="hoopt" style="left:32.07mm;top:52.80mm;width:2.47mm">女</div>
+<div class="holabel" style="left:12.00mm;top:59.40mm">年级：</div>
+<div class="hb" style="left:20.00mm;top:58.30mm;width:3.80mm;height:3.80mm"><i>初一</i></div>
+<div class="hoopt" style="left:25.20mm;top:59.00mm;width:4.94mm">初一</div>
+<div class="hb" style="left:29.34mm;top:58.30mm;width:3.80mm;height:3.80mm"><i>初二</i></div>
+<div class="hoopt" style="left:34.54mm;top:59.00mm;width:4.94mm">初二</div>
+<div class="hb" style="left:38.68mm;top:58.30mm;width:3.80mm;height:3.80mm"><i>初三</i></div>
+<div class="hoopt" style="left:43.88mm;top:59.00mm;width:4.94mm">初三</div>
+<div class="holabel" style="left:12.00mm;top:65.60mm">阅读量：</div>
+<div class="hb" style="left:22.21mm;top:64.50mm;width:3.80mm;height:3.80mm"><i>很少</i></div>
+<div class="hoopt" style="left:27.41mm;top:65.20mm;width:4.94mm">很少</div>
+<div class="hb" style="left:31.55mm;top:64.50mm;width:3.80mm;height:3.80mm"><i>较少</i></div>
+<div class="hoopt" style="left:36.75mm;top:65.20mm;width:4.94mm">较少</div>
+<div class="hb" style="left:40.89mm;top:64.50mm;width:3.80mm;height:3.80mm"><i>一般</i></div>
+<div class="hoopt" style="left:46.09mm;top:65.20mm;width:4.94mm">一般</div>
+<div class="hb" style="left:50.23mm;top:64.50mm;width:3.80mm;height:3.80mm"><i>较多</i></div>
+<div class="hoopt" style="left:55.43mm;top:65.20mm;width:4.94mm">较多</div>
+<div class="groupband" style="left:12.00mm;top:81.20mm;width:90.00mm"></div>
+<div class="gname" style="left:13.20mm;top:81.70mm;width:87.60mm">第一部分 阅读频率</div>
+<div class="ginstr" style="left:12.60mm;top:86.20mm;width:88.80mm">请判断每句话与你的实际情况符合到什么程度，在 1—5 中圈选一个数字：1＝完</div>
+<div class="ginstr" style="left:12.60mm;top:89.10mm;width:88.80mm">全不符合，2＝比较不符合，3＝无法确定，4＝比较符合，5＝完全符合。</div>
+<div class="glegend" style="left:12.60mm;top:92.80mm;width:88.80mm">1完全不符合 2比较不符合 3无法确定 4比较符合 5完全符合</div>
+<div class="gcolno" style="left:66.10mm;top:96.30mm">1</div>
+<div class="gcolno" style="left:71.70mm;top:96.30mm">2</div>
+<div class="gcolno" style="left:77.30mm;top:96.30mm">3</div>
+<div class="gcolno" style="left:82.90mm;top:96.30mm">4</div>
+<div class="gcolno" style="left:88.50mm;top:96.30mm">5</div>
+<div class="gcolline" style="left:12.00mm;top:97.90mm;width:90.00mm"></div>
+<div class="groupband" style="left:12.00mm;top:201.70mm;width:90.00mm"></div>
+<div class="gname" style="left:13.20mm;top:202.20mm;width:87.60mm">第二部分 阅读偏好</div>
+<div class="ginstr" style="left:12.60mm;top:206.70mm;width:88.80mm">请在 1—7 中圈选一个数字，表示你对下列说法的同意程度：1＝非常不同意，2＝</div>
+<div class="ginstr" style="left:12.60mm;top:209.60mm;width:88.80mm">不同意，3＝比较不同意，4＝不确定，5＝比较同意，6＝同意，7＝非常同意。</div>
+<div class="glegend" style="left:12.60mm;top:213.30mm;width:88.80mm">1非常不同意 2不同意 3比较不同意 4不确定 5比较同意 6同意 7非常同意</div>
+<div class="gcolno" style="left:66.10mm;top:216.80mm">1</div>
+<div class="gcolno" style="left:71.70mm;top:216.80mm">2</div>
+<div class="gcolno" style="left:77.30mm;top:216.80mm">3</div>
+<div class="gcolno" style="left:82.90mm;top:216.80mm">4</div>
+<div class="gcolno" style="left:88.50mm;top:216.80mm">5</div>
+<div class="gcolno" style="left:94.10mm;top:216.80mm">6</div>
+<div class="gcolno" style="left:99.70mm;top:216.80mm">7</div>
+<div class="gcolline" style="left:12.00mm;top:218.40mm;width:90.00mm"></div>
+<div class="groupband" style="left:108.00mm;top:105.20mm;width:90.00mm"></div>
+<div class="gname" style="left:109.20mm;top:105.70mm;width:87.60mm">第三部分 阅读动机</div>
+<div class="ginstr" style="left:108.60mm;top:110.20mm;width:88.80mm">请在 1—6 中圈选一个数字，表示你同意到什么程度：1＝完全不同意，2＝不同意</div>
+<div class="ginstr" style="left:108.60mm;top:113.10mm;width:88.80mm">，3＝基本不同意，4＝基本同意，5＝同意，6＝完全同意。</div>
+<div class="glegend" style="left:108.60mm;top:116.80mm;width:88.80mm">1完全不同意 2不同意 3基本不同意 4基本同意 5同意 6完全同意</div>
+<div class="gcolno" style="left:162.10mm;top:120.30mm">1</div>
+<div class="gcolno" style="left:167.70mm;top:120.30mm">2</div>
+<div class="gcolno" style="left:173.30mm;top:120.30mm">3</div>
+<div class="gcolno" style="left:178.90mm;top:120.30mm">4</div>
+<div class="gcolno" style="left:184.50mm;top:120.30mm">5</div>
+<div class="gcolno" style="left:190.10mm;top:120.30mm">6</div>
+<div class="gcolline" style="left:108.00mm;top:121.90mm;width:90.00mm"></div>
+<div class="qn" style="left:12.00mm;top:106.40mm;width:6.0mm;height:6.20mm">1</div>
+<div class="qt" style="left:19.20mm;top:106.80mm;width:43.10mm;height:5.60mm">我每天都会进行课外阅读</div>
+<div class="bp" style="left:62.60mm;top:106.30mm;width:29.40mm;height:6.40mm"></div>
+<div class="b" style="left:63.80mm;top:107.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">1</i></div>
+<div class="b" style="left:69.40mm;top:107.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">2</i></div>
+<div class="b" style="left:75.00mm;top:107.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">3</i></div>
+<div class="b" style="left:80.60mm;top:107.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">4</i></div>
+<div class="b" style="left:86.20mm;top:107.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">5</i></div>
+<div class="qn" style="left:12.00mm;top:114.40mm;width:6.0mm;height:6.20mm">2</div>
+<div class="qt" style="left:19.20mm;top:114.80mm;width:43.10mm;height:5.60mm">我每周的阅读时间超过五小时</div>
+<div class="bp" style="left:62.60mm;top:114.30mm;width:29.40mm;height:6.40mm"></div>
+<div class="b" style="left:63.80mm;top:115.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">1</i></div>
+<div class="b" style="left:69.40mm;top:115.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">2</i></div>
+<div class="b" style="left:75.00mm;top:115.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">3</i></div>
+<div class="b" style="left:80.60mm;top:115.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">4</i></div>
+<div class="b" style="left:86.20mm;top:115.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">5</i></div>
+<div class="qn" style="left:12.00mm;top:122.40mm;width:6.0mm;height:6.20mm">3</div>
+<div class="qt" style="left:19.20mm;top:122.80mm;width:43.10mm;height:5.60mm">我会利用课余时间看书</div>
+<div class="bp" style="left:62.60mm;top:122.30mm;width:29.40mm;height:6.40mm"></div>
+<div class="b" style="left:63.80mm;top:123.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">1</i></div>
+<div class="b" style="left:69.40mm;top:123.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">2</i></div>
+<div class="b" style="left:75.00mm;top:123.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">3</i></div>
+<div class="b" style="left:80.60mm;top:123.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">4</i></div>
+<div class="b" style="left:86.20mm;top:123.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">5</i></div>
+<div class="qn" style="left:12.00mm;top:130.40mm;width:6.0mm;height:6.20mm">4</div>
+<div class="qt" style="left:19.20mm;top:130.80mm;width:43.10mm;height:5.60mm">我习惯在睡前读一会儿书</div>
+<div class="bp" style="left:62.60mm;top:130.30mm;width:29.40mm;height:6.40mm"></div>
+<div class="b" style="left:63.80mm;top:131.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">1</i></div>
+<div class="b" style="left:69.40mm;top:131.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">2</i></div>
+<div class="b" style="left:75.00mm;top:131.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">3</i></div>
+<div class="b" style="left:80.60mm;top:131.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">4</i></div>
+<div class="b" style="left:86.20mm;top:131.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">5</i></div>
+<div class="qn" style="left:12.00mm;top:138.40mm;width:6.0mm;height:6.20mm">5</div>
+<div class="qt" style="left:19.20mm;top:138.80mm;width:43.10mm;height:5.60mm">我会把读过的内容分享给别人</div>
+<div class="bp" style="left:62.60mm;top:138.30mm;width:29.40mm;height:6.40mm"></div>
+<div class="b" style="left:63.80mm;top:139.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">1</i></div>
+<div class="b" style="left:69.40mm;top:139.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">2</i></div>
+<div class="b" style="left:75.00mm;top:139.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">3</i></div>
+<div class="b" style="left:80.60mm;top:139.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">4</i></div>
+<div class="b" style="left:86.20mm;top:139.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">5</i></div>
+<div class="qn" style="left:12.00mm;top:146.40mm;width:6.0mm;height:6.20mm">6</div>
+<div class="qt" style="left:19.20mm;top:146.80mm;width:43.10mm;height:5.60mm">我经常去图书馆或书店</div>
+<div class="bp" style="left:62.60mm;top:146.30mm;width:29.40mm;height:6.40mm"></div>
+<div class="b" style="left:63.80mm;top:147.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">1</i></div>
+<div class="b" style="left:69.40mm;top:147.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">2</i></div>
+<div class="b" style="left:75.00mm;top:147.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">3</i></div>
+<div class="b" style="left:80.60mm;top:147.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">4</i></div>
+<div class="b" style="left:86.20mm;top:147.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">5</i></div>
+<div class="qn" style="left:12.00mm;top:154.40mm;width:6.0mm;height:6.20mm">7</div>
+<div class="qt" style="left:19.20mm;top:154.80mm;width:43.10mm;height:5.60mm">我会记录自己读过的书名</div>
+<div class="bp" style="left:62.60mm;top:154.30mm;width:29.40mm;height:6.40mm"></div>
+<div class="b" style="left:63.80mm;top:155.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">1</i></div>
+<div class="b" style="left:69.40mm;top:155.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">2</i></div>
+<div class="b" style="left:75.00mm;top:155.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">3</i></div>
+<div class="b" style="left:80.60mm;top:155.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">4</i></div>
+<div class="b" style="left:86.20mm;top:155.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">5</i></div>
+<div class="qn" style="left:12.00mm;top:162.40mm;width:6.0mm;height:6.20mm">8</div>
+<div class="qt" style="left:19.20mm;top:162.80mm;width:43.10mm;height:5.60mm">我喜欢和同学讨论书中的内容</div>
+<div class="bp" style="left:62.60mm;top:162.30mm;width:29.40mm;height:6.40mm"></div>
+<div class="b" style="left:63.80mm;top:163.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">1</i></div>
+<div class="b" style="left:69.40mm;top:163.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">2</i></div>
+<div class="b" style="left:75.00mm;top:163.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">3</i></div>
+<div class="b" style="left:80.60mm;top:163.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">4</i></div>
+<div class="b" style="left:86.20mm;top:163.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">5</i></div>
+<div class="qn" style="left:12.00mm;top:170.40mm;width:6.0mm;height:6.20mm">9</div>
+<div class="qt" style="left:19.20mm;top:170.80mm;width:43.10mm;height:5.60mm">我会因为一本书的推荐而开始阅读</div>
+<div class="bp" style="left:62.60mm;top:170.30mm;width:29.40mm;height:6.40mm"></div>
+<div class="b" style="left:63.80mm;top:171.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">1</i></div>
+<div class="b" style="left:69.40mm;top:171.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">2</i></div>
+<div class="b" style="left:75.00mm;top:171.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">3</i></div>
+<div class="b" style="left:80.60mm;top:171.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">4</i></div>
+<div class="b" style="left:86.20mm;top:171.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">5</i></div>
+<div class="qn" style="left:12.00mm;top:178.40mm;width:6.0mm;height:6.20mm">10</div>
+<div class="qt" style="left:19.20mm;top:178.80mm;width:43.10mm;height:5.60mm">我读课外书时会做笔记</div>
+<div class="bp" style="left:62.60mm;top:178.30mm;width:29.40mm;height:6.40mm"></div>
+<div class="b" style="left:63.80mm;top:179.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">1</i></div>
+<div class="b" style="left:69.40mm;top:179.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">2</i></div>
+<div class="b" style="left:75.00mm;top:179.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">3</i></div>
+<div class="b" style="left:80.60mm;top:179.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">4</i></div>
+<div class="b" style="left:86.20mm;top:179.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">5</i></div>
+<div class="qn" style="left:12.00mm;top:186.40mm;width:6.0mm;height:6.20mm">11</div>
+<div class="qt" style="left:19.20mm;top:186.80mm;width:43.10mm;height:5.60mm">我会反复阅读自己喜欢的书</div>
+<div class="bp" style="left:62.60mm;top:186.30mm;width:29.40mm;height:6.40mm"></div>
+<div class="b" style="left:63.80mm;top:187.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">1</i></div>
+<div class="b" style="left:69.40mm;top:187.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">2</i></div>
+<div class="b" style="left:75.00mm;top:187.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">3</i></div>
+<div class="b" style="left:80.60mm;top:187.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">4</i></div>
+<div class="b" style="left:86.20mm;top:187.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">5</i></div>
+<div class="qn" style="left:12.00mm;top:194.40mm;width:6.0mm;height:6.20mm">12</div>
+<div class="qt" style="left:19.20mm;top:194.80mm;width:43.10mm;height:5.60mm">我每月至少读完一本课外书</div>
+<div class="bp" style="left:62.60mm;top:194.30mm;width:29.40mm;height:6.40mm"></div>
+<div class="b" style="left:63.80mm;top:195.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">1</i></div>
+<div class="b" style="left:69.40mm;top:195.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">2</i></div>
+<div class="b" style="left:75.00mm;top:195.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">3</i></div>
+<div class="b" style="left:80.60mm;top:195.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">4</i></div>
+<div class="b" style="left:86.20mm;top:195.20mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">5</i></div>
+<div class="qn" style="left:12.00mm;top:226.90mm;width:6.0mm;height:6.20mm">13</div>
+<div class="qt" style="left:19.20mm;top:227.30mm;width:43.10mm;height:5.60mm">我更喜欢读纸质书而不是电子书</div>
+<div class="bp" style="left:62.60mm;top:226.80mm;width:40.60mm;height:6.40mm"></div>
+<div class="b" style="left:63.80mm;top:227.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">1</i></div>
+<div class="b" style="left:69.40mm;top:227.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">2</i></div>
+<div class="b" style="left:75.00mm;top:227.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">3</i></div>
+<div class="b" style="left:80.60mm;top:227.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">4</i></div>
+<div class="b" style="left:86.20mm;top:227.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">5</i></div>
+<div class="b" style="left:91.80mm;top:227.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">6</i></div>
+<div class="b" style="left:97.40mm;top:227.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">7</i></div>
+<div class="qn" style="left:12.00mm;top:234.90mm;width:6.0mm;height:6.20mm">14</div>
+<div class="qt" style="left:19.20mm;top:235.30mm;width:43.10mm;height:5.60mm">我会特意选择获奖作品来读</div>
+<div class="bp" style="left:62.60mm;top:234.80mm;width:40.60mm;height:6.40mm"></div>
+<div class="b" style="left:63.80mm;top:235.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">1</i></div>
+<div class="b" style="left:69.40mm;top:235.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">2</i></div>
+<div class="b" style="left:75.00mm;top:235.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">3</i></div>
+<div class="b" style="left:80.60mm;top:235.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">4</i></div>
+<div class="b" style="left:86.20mm;top:235.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">5</i></div>
+<div class="b" style="left:91.80mm;top:235.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">6</i></div>
+<div class="b" style="left:97.40mm;top:235.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">7</i></div>
+<div class="qn" style="left:12.00mm;top:242.90mm;width:6.0mm;height:6.20mm">15</div>
+<div class="qt" style="left:19.20mm;top:243.30mm;width:43.10mm;height:5.60mm">我倾向于读篇幅较短的文章</div>
+<div class="bp" style="left:62.60mm;top:242.80mm;width:40.60mm;height:6.40mm"></div>
+<div class="b" style="left:63.80mm;top:243.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">1</i></div>
+<div class="b" style="left:69.40mm;top:243.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">2</i></div>
+<div class="b" style="left:75.00mm;top:243.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">3</i></div>
+<div class="b" style="left:80.60mm;top:243.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">4</i></div>
+<div class="b" style="left:86.20mm;top:243.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">5</i></div>
+<div class="b" style="left:91.80mm;top:243.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">6</i></div>
+<div class="b" style="left:97.40mm;top:243.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">7</i></div>
+<div class="qn" style="left:12.00mm;top:250.90mm;width:6.0mm;height:6.20mm">16</div>
+<div class="qt" style="left:19.20mm;top:251.30mm;width:43.10mm;height:5.60mm">我喜欢读有插图的书籍</div>
+<div class="bp" style="left:62.60mm;top:250.80mm;width:40.60mm;height:6.40mm"></div>
+<div class="b" style="left:63.80mm;top:251.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">1</i></div>
+<div class="b" style="left:69.40mm;top:251.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">2</i></div>
+<div class="b" style="left:75.00mm;top:251.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">3</i></div>
+<div class="b" style="left:80.60mm;top:251.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">4</i></div>
+<div class="b" style="left:86.20mm;top:251.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">5</i></div>
+<div class="b" style="left:91.80mm;top:251.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">6</i></div>
+<div class="b" style="left:97.40mm;top:251.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">7</i></div>
+<div class="qn" style="left:12.00mm;top:258.90mm;width:6.0mm;height:6.20mm">17</div>
+<div class="qt" style="left:19.20mm;top:259.30mm;width:43.10mm;height:5.60mm">我会先看目录再决定是否读下去</div>
+<div class="bp" style="left:62.60mm;top:258.80mm;width:40.60mm;height:6.40mm"></div>
+<div class="b" style="left:63.80mm;top:259.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">1</i></div>
+<div class="b" style="left:69.40mm;top:259.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">2</i></div>
+<div class="b" style="left:75.00mm;top:259.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">3</i></div>
+<div class="b" style="left:80.60mm;top:259.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">4</i></div>
+<div class="b" style="left:86.20mm;top:259.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">5</i></div>
+<div class="b" style="left:91.80mm;top:259.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">6</i></div>
+<div class="b" style="left:97.40mm;top:259.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">7</i></div>
+<div class="qn" style="left:108.00mm;top:81.90mm;width:6.0mm;height:6.20mm">18</div>
+<div class="qt" style="left:115.20mm;top:82.30mm;width:43.10mm;height:5.60mm">我偏爱虚构类作品</div>
+<div class="bp" style="left:158.60mm;top:81.80mm;width:40.60mm;height:6.40mm"></div>
+<div class="b" style="left:159.80mm;top:82.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">1</i></div>
+<div class="b" style="left:165.40mm;top:82.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">2</i></div>
+<div class="b" style="left:171.00mm;top:82.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">3</i></div>
+<div class="b" style="left:176.60mm;top:82.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">4</i></div>
+<div class="b" style="left:182.20mm;top:82.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">5</i></div>
+<div class="b" style="left:187.80mm;top:82.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">6</i></div>
+<div class="b" style="left:193.40mm;top:82.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">7</i></div>
+<div class="qn" style="left:108.00mm;top:89.90mm;width:6.0mm;height:6.20mm">19</div>
+<div class="qt" style="left:115.20mm;top:90.30mm;width:43.10mm;height:5.60mm">我愿意为买课外书花钱</div>
+<div class="bp" style="left:158.60mm;top:89.80mm;width:40.60mm;height:6.40mm"></div>
+<div class="b" style="left:159.80mm;top:90.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">1</i></div>
+<div class="b" style="left:165.40mm;top:90.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">2</i></div>
+<div class="b" style="left:171.00mm;top:90.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">3</i></div>
+<div class="b" style="left:176.60mm;top:90.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">4</i></div>
+<div class="b" style="left:182.20mm;top:90.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">5</i></div>
+<div class="b" style="left:187.80mm;top:90.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">6</i></div>
+<div class="b" style="left:193.40mm;top:90.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">7</i></div>
+<div class="qn" style="left:108.00mm;top:97.90mm;width:6.0mm;height:6.20mm">20</div>
+<div class="qt" style="left:115.20mm;top:98.30mm;width:43.10mm;height:5.60mm">我会向别人推荐自己读过的好书</div>
+<div class="bp" style="left:158.60mm;top:97.80mm;width:40.60mm;height:6.40mm"></div>
+<div class="b" style="left:159.80mm;top:98.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">1</i></div>
+<div class="b" style="left:165.40mm;top:98.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">2</i></div>
+<div class="b" style="left:171.00mm;top:98.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">3</i></div>
+<div class="b" style="left:176.60mm;top:98.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">4</i></div>
+<div class="b" style="left:182.20mm;top:98.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">5</i></div>
+<div class="b" style="left:187.80mm;top:98.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">6</i></div>
+<div class="b" style="left:193.40mm;top:98.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">7</i></div>
+<div class="qn" style="left:108.00mm;top:131.65mm;width:6.0mm;height:6.20mm">21</div>
+<div class="qt" style="left:115.20mm;top:130.80mm;width:43.10mm;height:8.10mm">阅读能让我学到课堂上学不到的东西</div>
+<div class="bp" style="left:158.60mm;top:131.55mm;width:35.00mm;height:6.40mm"></div>
+<div class="b" style="left:159.80mm;top:132.45mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">1</i></div>
+<div class="b" style="left:165.40mm;top:132.45mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">2</i></div>
+<div class="b" style="left:171.00mm;top:132.45mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">3</i></div>
+<div class="b" style="left:176.60mm;top:132.45mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">4</i></div>
+<div class="b" style="left:182.20mm;top:132.45mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">5</i></div>
+<div class="b" style="left:187.80mm;top:132.45mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">6</i></div>
+<div class="qn" style="left:108.00mm;top:140.90mm;width:6.0mm;height:6.20mm">22</div>
+<div class="qt" style="left:115.20mm;top:141.30mm;width:43.10mm;height:5.60mm">读书是因为我自己想读</div>
+<div class="bp" style="left:158.60mm;top:140.80mm;width:35.00mm;height:6.40mm"></div>
+<div class="b" style="left:159.80mm;top:141.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">1</i></div>
+<div class="b" style="left:165.40mm;top:141.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">2</i></div>
+<div class="b" style="left:171.00mm;top:141.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">3</i></div>
+<div class="b" style="left:176.60mm;top:141.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">4</i></div>
+<div class="b" style="left:182.20mm;top:141.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">5</i></div>
+<div class="b" style="left:187.80mm;top:141.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">6</i></div>
+<div class="qn" style="left:108.00mm;top:148.90mm;width:6.0mm;height:6.20mm">23</div>
+<div class="qt" style="left:115.20mm;top:149.30mm;width:43.10mm;height:5.60mm">我阅读是为了提高写作能力</div>
+<div class="bp" style="left:158.60mm;top:148.80mm;width:35.00mm;height:6.40mm"></div>
+<div class="b" style="left:159.80mm;top:149.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">1</i></div>
+<div class="b" style="left:165.40mm;top:149.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">2</i></div>
+<div class="b" style="left:171.00mm;top:149.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">3</i></div>
+<div class="b" style="left:176.60mm;top:149.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">4</i></div>
+<div class="b" style="left:182.20mm;top:149.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">5</i></div>
+<div class="b" style="left:187.80mm;top:149.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">6</i></div>
+<div class="qn" style="left:108.00mm;top:156.90mm;width:6.0mm;height:6.20mm">24</div>
+<div class="qt" style="left:115.20mm;top:157.30mm;width:43.10mm;height:5.60mm">我会为了完成任务而读书</div>
+<div class="bp" style="left:158.60mm;top:156.80mm;width:35.00mm;height:6.40mm"></div>
+<div class="b" style="left:159.80mm;top:157.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">1</i></div>
+<div class="b" style="left:165.40mm;top:157.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">2</i></div>
+<div class="b" style="left:171.00mm;top:157.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">3</i></div>
+<div class="b" style="left:176.60mm;top:157.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">4</i></div>
+<div class="b" style="left:182.20mm;top:157.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">5</i></div>
+<div class="b" style="left:187.80mm;top:157.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">6</i></div>
+<div class="qn" style="left:108.00mm;top:164.90mm;width:6.0mm;height:6.20mm">25</div>
+<div class="qt" style="left:115.20mm;top:165.30mm;width:43.10mm;height:5.60mm">阅读能帮我放松心情</div>
+<div class="bp" style="left:158.60mm;top:164.80mm;width:35.00mm;height:6.40mm"></div>
+<div class="b" style="left:159.80mm;top:165.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">1</i></div>
+<div class="b" style="left:165.40mm;top:165.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">2</i></div>
+<div class="b" style="left:171.00mm;top:165.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">3</i></div>
+<div class="b" style="left:176.60mm;top:165.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">4</i></div>
+<div class="b" style="left:182.20mm;top:165.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">5</i></div>
+<div class="b" style="left:187.80mm;top:165.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">6</i></div>
+<div class="qn" style="left:108.00mm;top:172.90mm;width:6.0mm;height:6.20mm">26</div>
+<div class="qt" style="left:115.20mm;top:173.30mm;width:43.10mm;height:5.60mm">我读书是为了和别人有共同话题</div>
+<div class="bp" style="left:158.60mm;top:172.80mm;width:35.00mm;height:6.40mm"></div>
+<div class="b" style="left:159.80mm;top:173.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">1</i></div>
+<div class="b" style="left:165.40mm;top:173.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">2</i></div>
+<div class="b" style="left:171.00mm;top:173.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">3</i></div>
+<div class="b" style="left:176.60mm;top:173.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">4</i></div>
+<div class="b" style="left:182.20mm;top:173.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">5</i></div>
+<div class="b" style="left:187.80mm;top:173.70mm;width:4.60mm;height:4.60mm"><i style="font-size:4.6pt;color:#8f8f8f">6</i></div>
+<div class="hline" style="top:275.20mm"></div>
+<div class="foot" style="top:277.00mm">第 1 页 / 共 1 页</div>
+<div class="b filled" style="left:146.00mm;top:281.80mm;width:3.40mm;height:3.40mm"><i style="font-size:4.2pt;color:#fff"></i></div>
+<div class="b" style="left:150.00mm;top:281.80mm;width:3.40mm;height:3.40mm"><i style="font-size:4.2pt;color:#8f8f8f"></i></div>
+<div class="b" style="left:154.00mm;top:281.80mm;width:3.40mm;height:3.40mm"><i style="font-size:4.2pt;color:#8f8f8f"></i></div>
+<div class="b" style="left:158.00mm;top:281.80mm;width:3.40mm;height:3.40mm"><i style="font-size:4.2pt;color:#8f8f8f"></i></div>
+<div class="b" style="left:162.00mm;top:281.80mm;width:3.40mm;height:3.40mm"><i style="font-size:4.2pt;color:#8f8f8f"></i></div>
+<div class="b" style="left:166.00mm;top:281.80mm;width:3.40mm;height:3.40mm"><i style="font-size:4.2pt;color:#8f8f8f"></i></div>
+<div class="b" style="left:170.00mm;top:281.80mm;width:3.40mm;height:3.40mm"><i style="font-size:4.2pt;color:#8f8f8f"></i></div>
+<div class="b" style="left:174.00mm;top:281.80mm;width:3.40mm;height:3.40mm"><i style="font-size:4.2pt;color:#8f8f8f"></i></div>
+</div>
+</div><script>
+function doPrint(){ window.print(); }
+</script></body></html>
